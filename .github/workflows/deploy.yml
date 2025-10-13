@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22 # 使用兼容最新 Quartz 的 Node.js 版本
           cache: "npm"
@@ -32,7 +32,7 @@ jobs:
       - name: Build Quartz
         run: npx quartz build # 关键！运行构建命令
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: public # 关键！只上传构建好的 public 文件夹
 
